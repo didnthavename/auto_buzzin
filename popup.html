@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <div class="brand">AutoBuzz</div>
+    <div class="sub">buzzin.live 自动抢答</div>
+  </header>
+
+  <button id="power" class="power" type="button">
+    <span class="track"><span class="knob"></span></span>
+    <span class="txt">已关闭</span>
+  </button>
+
+  <section class="card">
+    <div class="line"><span>页面状态</span><b id="status">检测中…</b></div>
+    <div class="line"><span>命中次数</span><b id="hits">0</b></div>
+  </section>
+
+  <section class="card">
+    <div class="line">
+      <span>触发方式</span>
+      <select id="mode">
+        <option value="prebuzz">抢先模式（推荐）</option>
+        <option value="edge">等解锁瞬间</option>
+        <option value="spam">站内连点</option>
+      </select>
+    </div>
+    <div class="line" id="preRow">
+      <span>发包间隔 ms</span>
+      <input id="preBuzzMs" type="number" min="5" max="200" step="1">
+    </div>
+    <div class="line" id="jitterRow">
+      <span>随机延时 ms</span>
+      <input id="preBuzzJitter" type="number" min="0" max="3000" step="50">
+    </div>
+    <div class="line" id="spamRow">
+      <span>连点间隔 ms</span>
+      <input id="spamMs" type="number" min="5" max="500" step="1">
+    </div>
+    <div class="line" id="retryRow">
+      <span>补点间隔 ms</span>
+      <input id="retryMs" type="number" min="100" max="10000" step="100">
+    </div>
+    <div class="line">
+      <span>忽略抢跑惩罚</span>
+      <label class="chk"><input id="ignorePenalty" type="checkbox"><span></span></label>
+    </div>
+  </section>
+
+  <p class="tip">
+    <b>抢先模式</b>：实测老师点“解锁”后，网页要 1.3~1.8 秒才收到广播；
+    所以它在锁定期间就以 15ms 间隔持续发抢答包（服务器会丢弃），
+    解锁后第一个包就是全场最早的（实测 +245ms）。
+  </p>
+  <p class="tip">
+    <b>忽略抢跑惩罚</b>：关闭时（默认）一旦发现惩罚就降级为“等解锁”；
+    打开后不降级、继续发。注意：惩罚是服务器强制的，无法绕过，
+    打开只是能在惩罚过期后的第一拍抢到（实测仍是 +1790ms）。
+  </p>
+
+  <script src="popup.js"></script>
+</body>
+</html>
