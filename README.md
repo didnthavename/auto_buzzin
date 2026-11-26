@@ -1,9 +1,10 @@
 # AutoBuzz · buzzin.live 自动抢答
 //this program is written by deepseek,every part of it
+And remember, don't use it in class. Just to learn some knowledge about it.
 
 一个 Edge / Chrome 扩展（Manifest V3）。**总开关打开**后，老师在 buzzin.live
 "放开抢答"的那一瞬间自动替你按下抢答键；**开关关闭**则完全不动作。
-
+仅供协议研究与教学演示，请勿用于实际课堂/比赛
 ---
 
 ## 一、安装（Edge，约 1 分钟）
